@@ -359,7 +359,7 @@ footer a:hover{color:var(--orange);text-decoration:underline}
         <div class="idea-meta">
           <span>${esc(x.oneren || 'Anonim')}</span>
           <span>·</span>
-          <span>${esc(x.tarih)}</span>
+          <span>${esc(fmtDate(x.tarih))}</span>
           ${x.link ? `<span>·</span><a href="${escUrl(x.link)}" target="_blank" rel="noopener">Link →</a>` : ''}
         </div>
       </article>
@@ -416,6 +416,18 @@ footer a:hover{color:var(--orange);text-decoration:underline}
 
   function esc(s) {
     return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+  function fmtDate(s) {
+    const str = String(s || '').trim();
+    const m = str.match(/^(\d{2}\.\d{2}\.\d{4})/);
+    if (m) return m[1];
+    const d = new Date(str);
+    if (!isNaN(d)) {
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      return `${dd}.${mm}.${d.getFullYear()}`;
+    }
+    return str;
   }
   function escUrl(s) {
     const u = String(s || '').trim();
